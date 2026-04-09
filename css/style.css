@@ -1,0 +1,355 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0A0C15;
+    --bg-card: rgba(18, 20, 35, 0.7);
+    --bg-card-solid: #121423;
+    --border-color: rgba(255, 255, 255, 0.06);
+    --text-primary: #F1F5F9;
+    --text-secondary: #8B92B0;
+    --text-muted: #5F6A84;
+    --input-bg: #0F111F;
+    --input-border: #26283A;
+    --gradient-start: #1E1F2E;
+    --gradient-end: #13141F;
+}
+
+body.light {
+    --bg-primary: #F8FAFF;
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --bg-card-solid: #FFFFFF;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --text-primary: #1E293B;
+    --text-secondary: #475569;
+    --text-muted: #94A3B8;
+    --input-bg: #FFFFFF;
+    --input-border: #E2E8F0;
+    --gradient-start: #F1F5F9;
+    --gradient-end: #E2E8F0;
+}
+
+body {
+    background: var(--bg-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 32px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-primary);
+    transition: background 0.3s, color 0.3s;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 30%, rgba(88, 101, 242, 0.15), transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(67, 181, 129, 0.1), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#star-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.toggle-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 8px;
+    z-index: 100;
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    padding: 5px 10px;
+    border-radius: 32px;
+    border: 1px solid var(--border-color);
+}
+
+.toggle-btn {
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 24px;
+    transition: 0.2s;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.toggle-btn.active {
+    background: #5865F2;
+    color: white;
+}
+
+.toggle-btn:hover:not(.active) {
+    background: rgba(88, 101, 242, 0.2);
+}
+
+.container {
+    max-width: 640px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.logo-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    width: 80px;
+    height: 80px;
+    border-radius: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 24px -8px rgba(0,0,0,0.3);
+}
+
+.logo-text { font-size: 44px; }
+
+h1 {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--text-primary), #A5B4FC);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border-radius: 32px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.card-inner { padding: 28px; }
+
+.form-group { margin-bottom: 20px; }
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    border-radius: 20px;
+    font-size: 15px;
+    color: var(--text-primary);
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: #5865F2;
+    box-shadow: 0 0 0 3px rgba(88,101,242,0.2);
+}
+
+.date-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 12px;
+}
+
+.btn {
+    width: 100%;
+    padding: 14px 24px;
+    border-radius: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #5865F2, #4752C4);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 8px;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(88,101,242,0.3); }
+.btn-secondary { background: rgba(67, 181, 129, 0.9); }
+.btn-love { background: linear-gradient(135deg, #FF6B7A, #FF4757); }
+
+.result-section {
+    margin-top: 28px;
+    display: none;
+    animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.zodiac-hero {
+    text-align: center;
+    padding: 16px 0 8px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 24px;
+}
+
+.zodiac-symbol { font-size: 72px; filter: drop-shadow(0 4px 12px rgba(88,101,242,0.4)); }
+.zodiac-name { font-size: 28px; font-weight: 800; margin-top: 8px; }
+
+.info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    background: rgba(15, 17, 31, 0.6);
+    border-radius: 24px;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+}
+
+body.light .info-card { background: rgba(0,0,0,0.02); }
+
+.info-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.element-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.element-icon { font-size: 24px; width: 40px; }
+.meter-track {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+.meter-fill {
+    height: 100%;
+    border-radius: 10px;
+    width: 0%;
+    transition: width 0.5s;
+}
+.meter-fill.fire { background: linear-gradient(90deg, #FF8C5A, #FF4757); }
+.meter-fill.water { background: linear-gradient(90deg, #4A9FFF, #1E6FD9); }
+.meter-fill.earth { background: linear-gradient(90deg, #6B9C4A, #3E7A1F); }
+.meter-fill.air { background: linear-gradient(90deg, #A5B4FC, #6C7AFA); }
+
+.day-badge {
+    display: inline-flex;
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+.day-badge.excellent { background: rgba(67,181,129,0.15); color: #43b581; }
+.day-badge.good { background: rgba(88,101,242,0.15); color: #8B9AFF; }
+.day-badge.neutral { background: rgba(245,158,11,0.15); color: #F59E0B; }
+
+.lucky-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.lucky-chip {
+    background: rgba(88,101,242,0.12);
+    padding: 6px 14px;
+    border-radius: 40px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.color-chip { width: 12px; height: 12px; border-radius: 50%; }
+
+.quote-box {
+    background: rgba(67,181,129,0.08);
+    border-left: 3px solid #43b581;
+    padding: 14px 16px;
+    border-radius: 20px;
+    font-style: italic;
+}
+
+.compat-section {
+    margin-top: 24px;
+    background: rgba(255,71,87,0.05);
+    border-radius: 28px;
+    padding: 20px;
+    border: 1px solid rgba(255,71,87,0.15);
+}
+
+.score-circle {
+    width: 88px;
+    height: 88px;
+    background: linear-gradient(135deg, #FF6B7A, #FF4757);
+    border-radius: 50%;
+    display: flex;
+    margin: 16px auto;
+    align-items: center;
+    justify-content: center;
+}
+.score-inner {
+    background: var(--bg-card-solid);
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 520px) {
+    body { padding: 20px; }
+    .card-inner { padding: 20px; }
+    .zodiac-symbol { font-size: 56px; }
+    .zodiac-name { font-size: 24px; }
+    .toggle-container { top: 12px; right: 12px; padding: 4px 8px; }
+    .toggle-btn { font-size: 12px; padding: 4px 8px; }
+}

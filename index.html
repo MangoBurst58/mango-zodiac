@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mango Zodiac | Discover Your Zodiac</title>
+
+    <meta property="og:title" content="Mango Zodiac | Spill Zodiac Lo!">
+    <meta property="og:description" content="Cek rasi bintang, vibes Gen Z, sampe jodoh lo di sini. Gratis & auto keren!">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%235865F2'/%3E%3Ctext x='50' y='70' text-anchor='middle' fill='white' font-size='48' font-weight='bold'%3E🥭%3C/text%3E%3C/svg%3E">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <canvas id="star-canvas"></canvas>
+
+    <div class="toggle-container">
+        <button class="toggle-btn" id="themeToggle" onclick="toggleTheme()">🌙</button>
+        <button class="toggle-btn" id="langToggle" onclick="toggleLanguage()">🇬🇧 EN</button>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo-wrapper">
+                <span class="logo-text">🥭</span>
+            </div>
+            <h1 id="appTitle">mango zodiac</h1>
+            <p id="tagline" class="tagline">Spill zodiac lu, cek vibes & jodoh</p>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="form-group">
+                    <div class="form-label" id="nameLabel">Nama Lengkap</div>
+                    <input type="text" id="userName" placeholder="Contoh: Zara, Bima, Cetta" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label" id="dobLabel">Tanggal Lahir</div>
+                    <div class="date-grid">
+                        <select id="day"></select>
+                        <select id="month">
+                            <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option>
+                            <option value="4">Apr</option><option value="5">Mei</option><option value="6">Jun</option>
+                            <option value="7">Jul</option><option value="8">Agu</option><option value="9">Sep</option>
+                            <option value="10">Okt</option><option value="11">Nov</option><option value="12">Des</option>
+                        </select>
+                        <select id="year"></select>
+                    </div>
+                </div>
+
+                <button class="btn" id="checkBtn" onclick="calculateZodiac()">Cek Zodiac</button>
+
+                <div id="resultSection" class="result-section">
+                    <div class="zodiac-hero">
+                        <div class="zodiac-symbol" id="zodiacSymbol">♈</div>
+                        <div class="zodiac-name" id="zodiacName">Aries</div>
+                        <div class="user-greeting" id="greetingText">Halo, <span id="displayName" style="color:#8B9AFF; font-weight:600">Mango Lover</span>!</div>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-card"><div class="info-title" id="vibesTitle">Vibes Kepribadian</div><div class="info-content" id="vibesText"></div></div>
+                        <div class="info-card"><div class="info-title" id="elementTitle">Kekuatan Elemen</div><div id="elementMeter"></div></div>
+                        <div class="info-card"><div class="info-title" id="dayVibeTitle">Vibes Hari Ini</div><div id="dayIndicator"></div></div>
+                        <div class="info-card"><div class="info-title" id="partnerTitle">Pasangan Idaman</div><div class="info-content" id="partnerText"></div></div>
+                        <div class="info-card"><div class="info-title" id="matchTitle">Bestie / Jodoh Fix</div><div class="info-content" id="matchText" style="font-weight:600"></div></div>
+                        <div class="info-card"><div class="info-title" id="luckyTitle">Keberuntungan</div><div id="luckyInfo"></div></div>
+                        <div class="info-card"><div class="info-title" id="quoteTitle">Quote of the Day</div><div class="quote-box" id="quoteText"></div></div>
+                        <div id="shioInfo" style="font-size:12px; margin-top:4px;"></div>
+                    </div>
+
+                    <div class="compat-section">
+                        <div class="info-title" style="color:#FF6B7A;" id="compatTitle">Cek Kecocokan Gebetan</div>
+                        <input type="text" id="crushName" placeholder="Nama doi / gebetan" style="margin: 12px 0 12px 0;">
+                        <div class="date-grid" style="margin-bottom: 12px;">
+                            <select id="crushDay"></select>
+                            <select id="crushMonth">
+                                <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option>
+                                <option value="4">Apr</option><option value="5">Mei</option><option value="6">Jun</option>
+                                <option value="7">Jul</option><option value="8">Agu</option><option value="9">Sep</option>
+                                <option value="10">Okt</option><option value="11">Nov</option><option value="12">Des</option>
+                            </select>
+                            <select id="crushYear"></select>
+                        </div>
+                        <button class="btn btn-love" id="compatBtn" onclick="checkCompatibility()">Hitung Kecocokan</button>
+                        <div id="compatResult" style="display:none; margin-top: 20px; text-align: center;">
+                            <p style="font-size:13px;" id="compatInfo">Doi: <b id="crushZodDisplay" style="color:#FF6B7A"></b> · Shio: <b id="crushShioDisplay" style="color:#43b581"></b></p>
+                            <div class="score-circle"><div class="score-inner" id="scorePercent">0%</div></div>
+                            <div id="matchAnalysis" style="font-size:13px; margin-top: 10px;"></div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary" id="shareBtn" onclick="shareResult()">📱 Share ke WhatsApp</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Developed by <strong>Mango WebDev</strong> · Astrology with gen-z twist
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
